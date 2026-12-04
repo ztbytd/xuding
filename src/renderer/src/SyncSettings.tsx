@@ -412,7 +412,7 @@ export function SyncSettings({ onReload }: { onReload: () => Promise<unknown> })
               <Input
                 aria-label="WebDAV 目录地址"
                 value={connection.url}
-                placeholder="https://…/xuding/"
+                placeholder="https://…/renewal/"
                 onChange={(e) => setConnection((c) => ({ ...c, url: e.target.value }))}
               />
             </label>

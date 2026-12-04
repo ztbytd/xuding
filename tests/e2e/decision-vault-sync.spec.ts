@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createServer } from 'node:http'
 import { createHash, randomUUID } from 'node:crypto'
+import { addDays, localDate } from '../../src/shared/billing'
 
 test('decisions, encryption, lock/restart and two desktop instances synchronize securely', async ({}, testInfo) => {
   test.setTimeout(180000)
@@ -66,21 +67,23 @@ test('decisions, encryption, lock/restart and two desktop instances synchronize 
     let page = await a.firstWindow()
     await page.emulateMedia({ reducedMotion: 'reduce' })
     await page.getByRole('heading', { name: '每一笔订阅，心里有数。' }).waitFor()
-    const result = await page.evaluate(() =>
-      window.desktop.save({
-        name: '决策与同步测试会员',
-        category: '效率工具',
-        amountMinor: 2990,
-        currency: 'CNY',
-        cycle: 'month',
-        interval: 1,
-        anchorDate: '2026-10-22',
-        status: 'active',
-        autoRenew: true,
-        reminderDays: 3,
-        website: '',
-        notes: ''
-      })
+    const result = await page.evaluate(
+      (anchorDate) =>
+        window.desktop.save({
+          name: '决策与同步测试会员',
+          category: '效率工具',
+          amountMinor: 2990,
+          currency: 'CNY',
+          cycle: 'month',
+          interval: 1,
+          anchorDate,
+          status: 'active',
+          autoRenew: true,
+          reminderDays: 3,
+          website: '',
+          notes: ''
+        }),
+      addDays(localDate(), 2)
     )
     if (!result.ok) throw new Error(result.error)
     await page.reload()
@@ -156,8 +159,8 @@ test('decisions, encryption, lock/restart and two desktop instances synchronize 
       false
     )
     await page.screenshot({ path: testInfo.outputPath('v08-security.png'), fullPage: true })
-    await page.getByRole('button', { name: '锁定续订', exact: true }).click()
-    await page.getByRole('heading', { name: '解锁续订', exact: true }).waitFor()
+    await page.getByRole('button', { name: '锁定 Renewal', exact: true }).click()
+    await page.getByRole('heading', { name: '解锁 Renewal', exact: true }).waitFor()
     const denied = await page.evaluate(() => window.desktop.load())
     expect(denied.ok).toBe(false)
     await page
@@ -237,7 +240,7 @@ test('decisions, encryption, lock/restart and two desktop instances synchronize 
     await a.close()
     a = await launch(aDir)
     page = await a.firstWindow()
-    await page.getByRole('heading', { name: '解锁续订', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '解锁 Renewal', exact: true }).waitFor()
     await page.getByRole('button', { name: '使用恢复密钥', exact: true }).click()
     await page.getByRole('textbox', { name: '输入恢复密钥', exact: true }).fill(recovery)
     await page.getByRole('button', { name: '解锁账本', exact: true }).click()
@@ -292,14 +295,16 @@ test('an authenticated password opens encrypted recovery points when the main le
     await writeFile(join(directory, 'xuding.db'), 'damaged encrypted database')
     app = await launch()
     page = await app.firstWindow()
-    await page.getByRole('heading', { name: '解锁续订', exact: true }).waitFor()
+    await page.getByRole('heading', { name: '解锁 Renewal', exact: true }).waitFor()
     await page
       .getByRole('textbox', { name: '输入解锁密码', exact: true })
       .fill('Recovery fixture password 2026')
     await page.getByRole('button', { name: '解锁账本', exact: true }).click()
-    await expect(page.getByRole('heading', { name: '恢复续订账本', exact: true })).toBeVisible({
-      timeout: 15000
-    })
+    await expect(page.getByRole('heading', { name: '恢复 Renewal 账本', exact: true })).toBeVisible(
+      {
+        timeout: 15000
+      }
+    )
     const recovery = await page.evaluate(() => window.desktop.recoveryStatus())
     expect(recovery.ok && recovery.data.active).toBe(true)
     expect(recovery.ok && recovery.data.entries.some((p) => p.id === point && p.valid)).toBe(true)

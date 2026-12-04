@@ -47,7 +47,7 @@ sections.push(
 const file = join(root, 'resources/third-party-notices.txt')
 writeFileSync(
   file,
-  ('续订 — Third-party notices\n\n' + sections.join('\n\n' + '='.repeat(72) + '\n\n'))
+  ('Renewal — Third-party notices\n\n' + sections.join('\n\n' + '='.repeat(72) + '\n\n'))
     .split(/\r?\n/)
     .map((line) => line.trimEnd())
     .join('\n')

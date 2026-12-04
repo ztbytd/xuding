@@ -1,4 +1,4 @@
-续订 — Third-party notices
+Renewal — Third-party notices
 
 antd 6.6.6 (MIT)
 https://ant.design

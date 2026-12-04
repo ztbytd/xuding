@@ -1358,7 +1358,7 @@ export function App() {
             <span className="brand-mark" aria-hidden="true">
               <img src={appIcon} alt="" draggable={false} />
             </span>
-            <span className="brand-name">续订</span>
+            <span className="brand-name">Renewal</span>
           </div>
           <CommandMenu
             subscriptions={data}
@@ -1404,8 +1404,8 @@ export function App() {
           {securityEnabled && (
             <button
               className="sidebar-lock"
-              aria-label="锁定续订"
-              title="锁定续订"
+              aria-label="锁定 Renewal"
+              title="锁定 Renewal"
               onClick={() =>
                 void perform(async () => {
                   unwrap(await window.desktop.securityAction({ action: 'lock' }))

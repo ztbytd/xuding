@@ -1,6 +1,6 @@
-# 续订：桌面应用架构与开发方案
+# Renewal：桌面应用架构与开发方案
 
-状态：v0.8 已实现。目标平台：Windows 10/11 x64。产品名：续订；项目名：xuding。
+状态：v0.8 已实现。目标平台：Windows 10/11 x64。产品名：Renewal；公开项目名：renewal。现有数据路径、备份格式、同步与更新协议等兼容标识继续使用 `xuding` / `XUDING_*`，GitHub 仓库仍为 `ztbytd/xuding`。
 
 ## 1. 产品目标与已确认交互
 
@@ -26,7 +26,7 @@
 | Vitest / Playwright         | 测试               | 纯业务规则和仓储单测；真实 Electron 窗口验证端到端流程。                                                      |
 | electron-builder / NSIS     | Windows 分发       | 支持安装目录选择、快捷方式和卸载。初版未签名。                                                                |
 
-v0.8 支持用户自选 WebDAV 作为加密快照存储，无续订账号或自营服务。所有依赖版本由 package-lock.json 锁定。
+v0.8 支持用户自选 WebDAV 作为加密快照存储，无 Renewal 账号或自营服务。所有依赖版本由 package-lock.json 锁定。
 
 ## 3. 分层与进程边界
 

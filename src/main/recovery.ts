@@ -26,7 +26,7 @@ export function inspectDatabase(path: string, key?: Buffer): number {
     if (result.quick_check !== 'ok') throw new Error('数据库完整性检查未通过。')
     const version = (db.prepare('PRAGMA user_version').get() as { user_version: number })
       .user_version
-    if (version < 1 || version > 5) throw new Error('数据库结构不兼容，请使用对应版本的续订。')
+    if (version < 1 || version > 5) throw new Error('数据库结构不兼容，请使用对应版本的 Renewal。')
     for (const table of ['subscriptions', 'settings'])
       db.prepare(`SELECT * FROM ${table} LIMIT 1`).get()
     if (version >= 3)

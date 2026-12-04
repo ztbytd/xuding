@@ -417,7 +417,7 @@ export function UnlockPage({ onUnlocked }: { onUnlocked: () => void }) {
           <span className="unlock-symbol">
             <LockKeyhole size={28} />
           </span>
-          <h1>解锁续订</h1>
+          <h1>解锁 Renewal</h1>
           <p>账本已加密，解锁后继续使用。</p>
           {error && (
             <div role="alert" className="error-banner">

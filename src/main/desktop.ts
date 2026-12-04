@@ -24,10 +24,10 @@ export class DesktopLifecycle {
       .resize({ width: 20, height: 20 })
     try {
       this.tray = new Tray(image)
-      this.tray.setToolTip('续订 · 订阅与到期提醒')
+      this.tray.setToolTip('Renewal · 订阅与到期提醒')
       this.tray.setContextMenu(
         Menu.buildFromTemplate([
-          { label: '打开续订', click: () => this.show() },
+          { label: '打开 Renewal', click: () => this.show() },
           { label: '添加订阅', click: () => this.show(true) },
           { type: 'separator' },
           { label: '退出应用', click: () => app.quit() }
@@ -73,7 +73,7 @@ export class DesktopLifecycle {
       void dialog
         .showMessageBox(window, {
           type: 'question',
-          title: '关闭续订',
+          title: '关闭 Renewal',
           message: '关闭窗口后如何运行？',
           detail: '后台运行会保留托盘图标并继续发送提醒。退出应用将停止提醒。',
           buttons: this.tray ? ['后台运行', '退出应用', '取消'] : ['退出应用', '取消'],

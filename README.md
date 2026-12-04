@@ -1,8 +1,10 @@
-# 续订 · Xuding
+# Renewal
 
 一个本地优先的开源桌面订阅管理器。看清每月的长期负担、近期预计扣款，以及需要处理的试用和续费。
 
 **Windows 优先 · 离线可用 · SQLite 本地存储 · MIT**
+
+品牌名称已改为 Renewal。为兼容旧版本，现有数据目录、备份格式、同步与更新标识保留 `xuding` / `XUDING_*`，GitHub 地址仍为 `ztbytd/xuding`。部分历史截图可能显示旧名称。
 
 ![总览与实际支出（虚构演示数据）](docs/screenshots/overview.png)
 
@@ -104,7 +106,7 @@ Electron 测试需要图形会话；GitHub Actions 使用 Windows runner。安�
 
 - 数据保存在 Electron 的 `userData` 目录，Windows 通常为 `%APPDATA%\xuding\xuding.db`，不在源码仓库内。
 - 可设置 `XUDING_DATA_DIR` 为绝对目录以使用独立数据空间，适合测试或便携使用；未设置时使用默认目录。
-- 无续订账号、遥测或订阅服务抓取。可选同步只连接用户配置的 WebDAV 服务，上传内容经客户端加密。
+- 无 Renewal 账号、遥测或订阅服务抓取。可选同步只连接用户配置的 WebDAV 服务，上传内容经客户端加密。
 - 汇率由主进程请求固定的 Frankfurter HTTPS 接口，仅请求 EUR、CNY、USD、HKD 公共汇率，不发送订阅名称、金额或其他账本内容；本机 SQLite 保存缓存，断网仍可管理订阅。
 - 可选本地数据库加密与独立加密备份；普通 JSON/CSV 导出是明文。系统凭据保护以当前 Windows 账户为边界。历史明文副本需单独处理。
 - 备份 v4 包含订阅、账单、价格、跟踪进度、业务历史、支付汇率快照、预算、导入批次、使用、决策和参考汇率历史；应用偏好、同步凭据和本地解锁信息不随账本导出。

@@ -225,7 +225,7 @@ export function SettingsPage({
             {row(
               '开机启动',
               snapshot.startupSupported
-                ? '登录 Windows 后自动启动续订。'
+                ? '登录 Windows 后自动启动 Renewal。'
                 : 'Windows 安装版可配置开机启动。',
               toggle(
                 '开机启动',
@@ -482,7 +482,7 @@ export function SettingsPage({
           <Region title="版本更新">
             <div className="update-summary">
               <div>
-                <strong>续订 {snapshot.version}</strong>
+                <strong>Renewal {snapshot.version}</strong>
                 <span>
                   {update?.phase === 'unsupported'
                     ? '当前为开发环境，请使用 Windows 安装版检查更新。'
@@ -635,7 +635,7 @@ export function SettingsPage({
         </div>
       )}
       <footer className="settings-about">
-        续订 {snapshot.version} · MIT 开源许可 · 本机 SQLite 存储
+        Renewal {snapshot.version} · MIT 开源许可 · 本机 SQLite 存储
       </footer>
       <Drawer
         title="备份历史"

@@ -132,7 +132,9 @@ test('a corrupt ledger opens the independent recovery window without touching th
   const app = await electron.launch({ args: ['.'], env: { ...env, XUDING_DATA_DIR: directory } })
   try {
     const page = await app.firstWindow()
-    await expect(page.getByRole('heading', { name: '恢复续订账本', exact: true })).toBeVisible()
+    await expect(
+      page.getByRole('heading', { name: '恢复 Renewal 账本', exact: true })
+    ).toBeVisible()
     await expect(page.getByRole('button', { name: '重试启动', exact: true })).toBeVisible()
     expect(await readFile(join(directory, 'xuding.db'), 'utf8')).toBe(
       'synthetic damaged SQLite file'

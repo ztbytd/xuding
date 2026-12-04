@@ -1,4 +1,4 @@
-# 参与开发
+# 参与 Renewal 开发
 
 使用 Node.js 24 LTS 和 npm。执行 `npm ci` 后用 `npm run dev` 启动桌面开发环境。
 

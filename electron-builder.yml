@@ -1,5 +1,6 @@
+# Keep legacy identifiers for existing installations, data and updates.
 appId: io.github.ztbytd.xuding
-productName: 续订
+productName: Renewal
 directories:
   output: release
 files:

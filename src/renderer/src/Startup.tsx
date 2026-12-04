@@ -30,7 +30,7 @@ export function Startup() {
         if (result.ok) setState(result.data)
         else setError(result.error)
       })
-      .catch(() => setError('无法读取启动状态，请重新启动续订。'))
+      .catch(() => setError('无法读取启动状态，请重新启动 Renewal。'))
   }, [])
   async function action(value: 'retry' | 'directory' | 'restore', id?: string) {
     setBusy(true)
@@ -44,7 +44,7 @@ export function Startup() {
       setBusy(false)
     }
   }
-  if (!security) return <div className="startup-loading">正在打开续订…</div>
+  if (!security) return <div className="startup-loading">正在打开 Renewal…</div>
   if (security.locked)
     return (
       <UnlockPage
@@ -56,13 +56,13 @@ export function Startup() {
       />
     )
   if (state && !state.active) return <App />
-  if (!state) return <div className="startup-loading">{error || '正在打开续订…'}</div>
+  if (!state) return <div className="startup-loading">{error || '正在打开 Renewal…'}</div>
   return (
     <>
       <header className="window-titlebar" aria-hidden="true" />
       <main className="recovery-page">
         <ShieldAlert size={32} />
-        <h1>恢复续订账本</h1>
+        <h1>恢复 Renewal 账本</h1>
         <p>{state.reason}</p>
         {error && (
           <div className="error-banner" role="alert">

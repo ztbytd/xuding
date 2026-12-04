@@ -53,6 +53,7 @@ import { decisionInputSchema } from '../shared/decision-model'
 import { dateSchema } from '../shared/primitives'
 import type { SecurityStatus } from '../shared/vault-model'
 
+// Keep the existing userData directory and application identity after the Renewal rename.
 app.setName('xuding')
 if (process.env.XUDING_DATA_DIR && isAbsolute(process.env.XUDING_DATA_DIR)) {
   mkdirSync(process.env.XUDING_DATA_DIR, { recursive: true })
@@ -246,7 +247,7 @@ function registerOperations(): void {
     if (answer.response !== 1) return false
     const picked = await dialog.showSaveDialog(window, {
       title: '保存诊断包',
-      defaultPath: `xuding-diagnostics-${localDate()}.json`,
+      defaultPath: `renewal-diagnostics-${localDate()}.json`,
       filters: [{ name: '诊断包', extensions: ['json'] }]
     })
     if (picked.canceled || !picked.filePath) return false
@@ -408,7 +409,7 @@ function registerApi(): void {
     if (!window) return false
     const result = await dialog.showSaveDialog(window, {
       title: input.template ? '保存 CSV 模板' : '导出 CSV',
-      defaultPath: `xuding-${input.kind}-${input.template ? 'template' : localDate()}.csv`,
+      defaultPath: `renewal-${input.kind}-${input.template ? 'template' : localDate()}.csv`,
       filters: [{ name: 'CSV 表格', extensions: ['csv'] }]
     })
     if (result.canceled || !result.filePath) return false
@@ -435,7 +436,9 @@ function registerApi(): void {
     const picked = await dialog.showSaveDialog(window!, {
       title: '另存备份',
       defaultPath: id,
-      filters: [{ name: '续订备份', extensions: [id.endsWith('.json') ? 'json' : 'xudingbackup'] }]
+      filters: [
+        { name: 'Renewal 备份', extensions: [id.endsWith('.json') ? 'json' : 'xudingbackup'] }
+      ]
     })
     if (picked.canceled || !picked.filePath) return false
     await atomicWrite(picked.filePath, bytes)
@@ -448,9 +451,9 @@ function registerApi(): void {
   })
   handle(channels.chooseImport, async () => {
     const picked = await dialog.showOpenDialog(window!, {
-      title: '导入续订备份',
+      title: '导入 Renewal 备份',
       properties: ['openFile'],
-      filters: [{ name: '续订备份', extensions: ['json', 'xudingbackup'] }]
+      filters: [{ name: 'Renewal 备份', extensions: ['json', 'xudingbackup'] }]
     })
     if (picked.canceled || !picked.filePaths[0]) return null
     return backups.selectFile(picked.filePaths[0])
@@ -496,7 +499,7 @@ function registerApi(): void {
     if (!window) return false
     const result = await dialog.showSaveDialog(window, {
       title: '导出账本备份',
-      defaultPath: `xuding-backup-${localDate()}.${options.encrypted ? 'xudingbackup' : 'json'}`,
+      defaultPath: `renewal-backup-${localDate()}.${options.encrypted ? 'xudingbackup' : 'json'}`,
       filters: [
         {
           name: options.encrypted ? '加密备份' : 'JSON 备份',
@@ -511,7 +514,7 @@ function registerApi(): void {
   handle(channels.previewImport, async () => {
     if (!window) return null
     const picked = await dialog.showOpenDialog(window, {
-      title: '导入续订备份',
+      title: '导入 Renewal 备份',
       properties: ['openFile'],
       filters: [{ name: 'JSON 备份', extensions: ['json'] }]
     })
@@ -558,8 +561,8 @@ function checkReminders(): void {
     const privateNotice =
       localVault.status().enabled && !localVault.status().options.showNotificationDetails
     const notification = new Notification({
-      title: privateNotice ? '续订 · 有待处理提醒' : c.title,
-      body: privateNotice ? '解锁续订后查看详情。' : c.body
+      title: privateNotice ? 'Renewal · 有待处理提醒' : c.title,
+      body: privateNotice ? '解锁 Renewal 后查看详情。' : c.body
     })
     visibleNotifications.add(notification)
     notification.on('close', () => visibleNotifications.delete(notification))
@@ -594,7 +597,7 @@ function createWindow(): void {
     minWidth: 800,
     minHeight: 620,
     show: false,
-    title: '续订',
+    title: 'Renewal',
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#f5f6f4', symbolColor: '#243229', height: 38 },
     backgroundColor: '#f5f6f4',
@@ -620,7 +623,7 @@ function createWindow(): void {
       relaunchCommand: app.isPackaged
         ? `"${process.execPath}"`
         : `"${process.execPath}" "${app.getAppPath()}"`,
-      relaunchDisplayName: '续订'
+      relaunchDisplayName: 'Renewal'
     })
   }
   Menu.setApplicationMenu(null)
@@ -741,14 +744,14 @@ function registerSecurity(): void {
         if (input.action === 'saveRecovery') {
           const file = await dialog.showSaveDialog(window!, {
             title: '保存恢复密钥',
-            defaultPath: 'xuding-recovery-key.txt',
+            defaultPath: 'renewal-recovery-key.txt',
             filters: [{ name: '恢复密钥', extensions: ['txt'] }]
           })
           if (!file.canceled && file.filePath)
             await atomicWrite(
               file.filePath,
               Buffer.from(
-                '续订恢复密钥\n请离线保管，任何持有者均可解锁对应账本。\n\n' + input.key + '\n'
+                'Renewal 恢复密钥\n请离线保管，任何持有者均可解锁对应账本。\n\n' + input.key + '\n'
               )
             )
         }
@@ -768,7 +771,7 @@ function registerSecurity(): void {
                 input.operation === 'convert'
                   ? '将旧明文备份转换为加密备份？'
                   : '删除应用备份目录中的旧明文备份？',
-              detail: '仅处理续订创建的备份。另存到其他位置的文件需要自行处理。',
+              detail: '仅处理 Renewal 创建的备份。另存到其他位置的文件需要自行处理。',
               buttons: ['取消', '确认'],
               defaultId: 0,
               cancelId: 0
@@ -1042,7 +1045,10 @@ else {
       await initializeLedger()
     })
     .catch((error) => {
-      dialog.showErrorBox('续订启动失败', error instanceof Error ? error.message : String(error))
+      dialog.showErrorBox(
+        'Renewal 启动失败',
+        error instanceof Error ? error.message : String(error)
+      )
       app.quit()
     })
   app.on('window-all-closed', () => {

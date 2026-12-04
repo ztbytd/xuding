@@ -41,7 +41,7 @@ export class SubscriptionRepository {
       const version = (this.db.prepare('PRAGMA user_version').get() as { user_version: number })
         .user_version
       if (version > 5) {
-        throw new Error('数据库由较新版本创建，请升级续订后再打开。')
+        throw new Error('数据库由较新版本创建，请升级 Renewal 后再打开。')
       }
       if (version > 0 && version < 4 && path !== ':memory:') {
         const snapshot = path + '.pre-v4-' + Date.now() + '.db'
